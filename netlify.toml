@@ -1,0 +1,20 @@
+[build]
+  # Build the frontend
+  command = "cd frontend && npm install && npm run build"
+  publish = "frontend/dist"
+
+[functions]
+  # Function directory
+  directory = "backend/api"
+
+[[redirects]]
+  # Rewrite /api/* to the backend function
+  from = "/api/*"
+  to = "/.netlify/functions/index"
+  status = 200
+
+[[redirects]]
+  # SPA fallback
+  from = "/*"
+  to = "/index.html"
+  status = 200
